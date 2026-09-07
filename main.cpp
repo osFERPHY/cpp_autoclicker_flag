@@ -22,7 +22,6 @@ bool iskeypressed( int vKey) {
 
 
 
-
 struct Position {
     int x = 0;
     int y = 0;
@@ -35,7 +34,7 @@ std::mutex mtx;
 Position getCursorPosition() {
     POINT pt;
     GetCursorPos(&pt);
-    return Position(pt.x, pt.y);
+    return {pt.x, pt.y};
 }
 
 
@@ -93,12 +92,19 @@ void keylistener() {
             }
             Sleep(150);
         }
+
+        Sleep(10);
     }
 
 
 }
 
 int main() {
+    std::cout << "=== Point Autoclicker ===\n";
+    std::cout << "  NUM 8  - record mode on/off (turning it on clears old points)\n";
+    std::cout << "  NUM 5  - playback on/off\n";
+    std::cout << "  ESC    - exit\n\n";
+
     std::thread t(keylistener);
     t.detach();
 
@@ -137,10 +143,5 @@ int main() {
         }
     }
 
-
-
-
-
-    Sleep(1000);
     return 0;
 }
